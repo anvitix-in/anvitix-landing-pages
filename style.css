@@ -53,6 +53,9 @@ html[data-theme="dark"] {
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+/* Slide-in animations must never cause sideways scrolling */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
 body {
   margin: 0;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -175,6 +178,7 @@ html[data-theme="dark"] .theme-toggle .moon { display: block; }
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
+.hero-inner > *, .split > *, .about > *, .footer-grid > * { min-width: 0; }
 .hero-inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3.5rem; align-items: center; }
 .hero h1 { color: #fff; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -.025em; }
 .hero .eyebrow, .page-hero .eyebrow { color: var(--primary-2); }
@@ -508,4 +512,12 @@ a.contact-card:hover { transform: translateY(-4px); border-color: rgba(6,182,212
   .cta-band { padding: 2rem; }
   .vendor-logos { gap: 1.4rem 2rem; }
   .vendor-logos img { height: 24px; }
+}
+
+@media (max-width: 420px) {
+  .container, .narrow { width: calc(100% - 2rem); }
+  .hero h1 { font-size: 2.1rem; }
+  .hero-cta .btn { flex: 1 1 auto; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .term-body { font-size: .8rem; }
 }

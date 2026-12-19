@@ -37,6 +37,11 @@ Edit the HTML files directly. Optionally, `../anvitix-site-src/build.py` regener
 footer, logo path, services content) in one go: `python3 build.py`. If you use it, make content changes there,
 because it overwrites the HTML pages.
 
+## Cache busting
+
+Pages load `style.css?v=3` and `script.js?v=3`. When you change the CSS or JS, bump the number
+(`VERSION` in `build.py`, then rebuild, or find-and-replace `?v=3` in the HTML) so browsers fetch the new files.
+
 ## Deploy on GitHub Pages
 
 1. Push the contents of this folder to the root of the `main` branch of a GitHub repository.
